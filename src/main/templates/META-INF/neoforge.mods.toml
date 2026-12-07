@@ -33,6 +33,6 @@ $mod_description
 [[dependencies.$mod_id]]
     modId="farmersdelight"
     type="required"
-    versionRange="1"
+    versionRange="$farmers_delight_version_range"
     ordering="NONE"
     side="BOTH"
