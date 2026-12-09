@@ -1,6 +1,9 @@
 package cz.krelox.large_meals.data.loot;
 
 import cz.krelox.large_meals.block.LMBlocks;
+import java.util.Set;
+import java.util.function.Supplier;
+import java.util.stream.Collectors;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.loot.BlockLootSubProvider;
@@ -13,10 +16,6 @@ import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import vectorwing.farmersdelight.common.block.FeastBlock;
-
-import java.util.Set;
-import java.util.function.Supplier;
-import java.util.stream.Collectors;
 
 public class LMBlockLoot extends BlockLootSubProvider {
     public LMBlockLoot(HolderLookup.Provider registries) {

@@ -2,6 +2,7 @@ package cz.krelox.large_meals.data;
 
 import cz.krelox.large_meals.LargeMeals;
 import cz.krelox.large_meals.item.LMItems;
+import java.util.concurrent.CompletableFuture;
 import net.minecraft.advancements.critereon.EntityEquipmentPredicate;
 import net.minecraft.advancements.critereon.EntityFlagsPredicate;
 import net.minecraft.advancements.critereon.EntityPredicate;
@@ -17,8 +18,6 @@ import net.neoforged.neoforge.common.data.GlobalLootModifierProvider;
 import vectorwing.farmersdelight.common.loot.modifier.AddItemModifier;
 import vectorwing.farmersdelight.common.tag.CommonTags;
 
-import java.util.concurrent.CompletableFuture;
-
 public class LMLootModifierProvider extends GlobalLootModifierProvider {
     public LMLootModifierProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
         super(output, registries, LargeMeals.MOD_ID);
@@ -27,12 +26,12 @@ public class LMLootModifierProvider extends GlobalLootModifierProvider {
     @Override
     protected void start() {
         add("scavenging_cooked_mutton_rack_from_sheep", new LMAddItemModifier(new LootItemCondition[]{
-                LootItemEntityPropertyCondition.hasProperties(LootContext.EntityTarget.DIRECT_ATTACKER, EntityPredicate.Builder.entity().equipment(EntityEquipmentPredicate.Builder.equipment().mainhand(ItemPredicate.Builder.item().of(CommonTags.TOOLS_KNIFE)))).build(),
+                LootItemEntityPropertyCondition.hasProperties(LootContext.EntityTarget.DIRECT_ATTACKER, EntityPredicate.Builder.entity().equipment(EntityEquipmentPredicate.Builder.equipment().mainhand(ItemPredicate.Builder.item().of(CommonTags.Items.TOOLS_KNIFE)))).build(),
                 LootItemEntityPropertyCondition.hasProperties(LootContext.EntityTarget.THIS, EntityPredicate.Builder.entity().flags(EntityFlagsPredicate.Builder.flags().setOnFire(true))).build(),
                 LootItemEntityPropertyCondition.hasProperties(LootContext.EntityTarget.THIS, EntityPredicate.Builder.entity().of(EntityType.SHEEP)).build()
         }, LMItems.COOKED_MUTTON_RACK.get(), 1));
         add("scavenging_raw_mutton_rack_from_sheep", new LMAddItemModifier(new LootItemCondition[]{
-                LootItemEntityPropertyCondition.hasProperties(LootContext.EntityTarget.DIRECT_ATTACKER, EntityPredicate.Builder.entity().equipment(EntityEquipmentPredicate.Builder.equipment().mainhand(ItemPredicate.Builder.item().of(CommonTags.TOOLS_KNIFE)))).build(),
+                LootItemEntityPropertyCondition.hasProperties(LootContext.EntityTarget.DIRECT_ATTACKER, EntityPredicate.Builder.entity().equipment(EntityEquipmentPredicate.Builder.equipment().mainhand(ItemPredicate.Builder.item().of(CommonTags.Items.TOOLS_KNIFE)))).build(),
                 LootItemEntityPropertyCondition.hasProperties(LootContext.EntityTarget.THIS, EntityPredicate.Builder.entity().flags(EntityFlagsPredicate.Builder.flags().setOnFire(false))).build(),
                 LootItemEntityPropertyCondition.hasProperties(LootContext.EntityTarget.THIS, EntityPredicate.Builder.entity().of(EntityType.SHEEP)).build()
         }, LMItems.RAW_MUTTON_RACK.get(), 1));

@@ -1,38 +1,37 @@
 {
-	"credit": "Made with Blockbench",
-	"parent": "block/block",
-	"textures": {
-		"2": "large_meals:block/pot_pie_side",
-		"3": "large_meals:block/mushroom_pot_pie_top",
-		"tray_top": "farmersdelight:block/tray_top",
-		"tray_side": "farmersdelight:block/tray_bottom",
-		"particle": "large_meals:block/mushroom_pot_pie_top"
-	},
-	"elements": [
-		{
-			"name": "plate",
-			"from": [1, 0, 1],
-			"to": [15, 2, 15],
-			"faces": {
-				"north": {"uv": [1, 11, 15, 13], "texture": "#tray_side"},
-				"east": {"uv": [1, 11, 15, 13], "texture": "#tray_side"},
-				"south": {"uv": [1, 11, 15, 13], "texture": "#tray_side"},
-				"west": {"uv": [1, 11, 15, 13], "texture": "#tray_side"},
-				"up": {"uv": [1, 1, 15, 15], "texture": "#tray_top"},
-				"down": {"uv": [1, 1, 15, 15], "texture": "#tray_side", "cullface": "down"}
-			}
-		},
-		{
-			"name": "pie",
-			"from": [2, 2, 2],
-			"to": [14, 6, 14],
-			"faces": {
-				"north": {"uv": [2, 12, 14, 16], "texture": "#2"},
-				"east": {"uv": [2, 12, 14, 16], "texture": "#2"},
-				"south": {"uv": [2, 12, 14, 16], "texture": "#2"},
-				"west": {"uv": [2, 12, 14, 16], "texture": "#2"},
-				"up": {"uv": [2, 2, 14, 14], "texture": "#3"}
-			}
-		}
-	]
+  "parent": "block/block",
+  "textures": {
+    "tray": "farmersdelight:block/tray",
+    "tray_bottom": "farmersdelight:block/tray_bottom",
+    "particle": "large_meals:block/mushroom_pot_pie_top",
+    "pie_top": "large_meals:block/mushroom_pot_pie_top",
+    "pie_side": "large_meals:block/pot_pie_side"
+  },
+  "elements": [
+    {
+      "name": "tray",
+      "from": [1, 0, 1],
+      "to": [15, 2, 15],
+      "faces": {
+        "north": {"uv": [1, 14, 15, 16], "texture": "#tray"},
+        "east": {"uv": [1, 14, 15, 16], "texture": "#tray"},
+        "south": {"uv": [1, 14, 15, 16], "texture": "#tray"},
+        "west": {"uv": [1, 14, 15, 16], "texture": "#tray"},
+        "up": {"uv": [1, 0, 15, 14], "texture": "#tray"},
+        "down": {"uv": [1, 1, 15, 15], "texture": "#tray_bottom", "cullface": "down"}
+      }
+    },
+    {
+      "name": "pie",
+      "from": [2, 1, 2],
+      "to": [14, 5, 14],
+      "faces": {
+        "north": {"uv": [2, 12, 14, 16], "texture": "#pie_side"},
+        "east": {"uv": [2, 12, 14, 16], "texture": "#pie_side"},
+        "south": {"uv": [2, 12, 14, 16], "texture": "#pie_side"},
+        "west": {"uv": [2, 12, 14, 16], "texture": "#pie_side"},
+        "up": {"uv": [2, 2, 14, 14], "texture": "#pie_top"}
+      }
+    }
+  ]
 }

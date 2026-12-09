@@ -1,9 +1,19 @@
 package cz.krelox.large_meals;
 
 import cz.krelox.large_meals.block.LMBlocks;
-import cz.krelox.large_meals.data.*;
+import cz.krelox.large_meals.data.LMBlockStateProvider;
+import cz.krelox.large_meals.data.LMBlockTagsProvider;
+import cz.krelox.large_meals.data.LMItemModelProvider;
+import cz.krelox.large_meals.data.LMItemTagsProvider;
+import cz.krelox.large_meals.data.LMLanguageProvider;
+import cz.krelox.large_meals.data.LMLootModifierProvider;
+import cz.krelox.large_meals.data.LMRecipeProvider;
 import cz.krelox.large_meals.data.loot.LMBlockLoot;
 import cz.krelox.large_meals.item.LMItems;
+import java.util.List;
+import java.util.Optional;
+import java.util.Set;
+import java.util.function.Consumer;
 import net.minecraft.DetectedVersion;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.loot.LootTableProvider;
@@ -16,11 +26,6 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
-
-import java.util.List;
-import java.util.Optional;
-import java.util.Set;
-import java.util.function.Consumer;
 
 @Mod(LargeMeals.MOD_ID)
 public class LargeMeals {
