@@ -3,15 +3,16 @@ package cz.krelox.large_meals.block;
 import cz.krelox.large_meals.LargeMeals;
 import cz.krelox.large_meals.item.LMItems;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import vectorwing.farmersdelight.common.BlockShapes;
 import vectorwing.farmersdelight.common.block.RotatedFeastBlock;
-import vectorwing.farmersdelight.common.registry.ModBlocks;
 
 public class LMBlocks {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(LargeMeals.MOD_ID);
@@ -35,16 +36,17 @@ public class LMBlocks {
             Block.box(4, 2, 2, 12, 10, 14)
     };
 
+    private static BlockBehaviour.Properties feastProperties() {
+        return BlockBehaviour.Properties.of().forceSolidOn().strength(0.5F).mapColor(MapColor.WOOD).sound(SoundType.WOOD).pushReaction(PushReaction.DESTROY);
+    }
+
     // Feasts
     public static final DeferredBlock<RotatedFeastBlock> OMURICE_BLOCK = BLOCKS.register("omurice_block",
-            () -> new RotatedFeastBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CAKE),
-                    LMItems.OMURICE::get, true, OMURICE_SHAPES, BlockShapes.TRAY_SHAPE));
+            () -> new RotatedFeastBlock(feastProperties(), LMItems.OMURICE::get, true, OMURICE_SHAPES, BlockShapes.TRAY_SHAPE));
     public static final DeferredBlock<RotatedFeastBlock> MUSHROOM_POT_PIE_BLOCK = BLOCKS.register("mushroom_pot_pie_block",
-            () -> new RotatedFeastBlock(BlockBehaviour.Properties.ofFullCopy(ModBlocks.SHEPHERDS_PIE_BLOCK.get()),
-                    LMItems.MUSHROOM_POT_PIE::get, true, MUSHROOM_POT_PIE_SHAPES, BlockShapes.TRAY_SHAPE));
+            () -> new RotatedFeastBlock(feastProperties(), LMItems.MUSHROOM_POT_PIE::get, true, MUSHROOM_POT_PIE_SHAPES, BlockShapes.TRAY_SHAPE));
     public static final DeferredBlock<RotatedFeastBlock> ROASTED_MUTTON_RACK_BLOCK = BLOCKS.register("roasted_mutton_rack_block",
-            () -> new RotatedFeastBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CAKE),
-                    LMItems.ROASTED_MUTTON_RACK::get, true, ROASTED_MUTTON_RACK_SHAPES, BlockShapes.TRAY_SHAPE));
+            () -> new RotatedFeastBlock(feastProperties(), LMItems.ROASTED_MUTTON_RACK::get, true, ROASTED_MUTTON_RACK_SHAPES, BlockShapes.TRAY_SHAPE));
 
     private LMBlocks() {
     }
